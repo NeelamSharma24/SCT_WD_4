@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #b994ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #f3edf6;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(100, 17, 144, 0.1);
+      width: 400px;
+      max-width: 95%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #0576ef;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .task-header span {
+      flex-grow: 1;
+      cursor: pointer;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+    }
+
+    .date-time {
+      font-size: 0.8rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>To-Do App</h1>
+
+    <div class="input-area">
+      <input type="text" id="taskInput" placeholder="Enter task...">
+      <input type="datetime-local" id="taskDateTime">
+      <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskDateTime = document.getElementById("taskDateTime");
+    const taskList = document.getElementById("taskList");
+
+    // Add task
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      const dateTime = taskDateTime.value;
+
+      if (!taskText) {
+        alert("Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement("li");
+
+      // Task header (title + actions)
+      const taskHeader = document.createElement("div");
+      taskHeader.classList.add("task-header");
+
+      const span = document.createElement("span");
+      span.textContent = taskText;
+      span.addEventListener("click", () => {
+        span.classList.toggle("completed");
+      });
+
+      const actions = document.createElement("div");
+      actions.classList.add("actions");
+
+      // Edit button
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.onclick = () => editTask(span);
+
+      // Delete button
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.onclick = () => li.remove();
+
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      taskHeader.appendChild(span);
+      taskHeader.appendChild(actions);
+
+      li.appendChild(taskHeader);
+
+      // Date & time
+      if (dateTime) {
+        const dateSpan = document.createElement("div");
+        dateSpan.classList.add("date-time");
+        dateSpan.textContent = "Due: " + new Date(dateTime).toLocaleString();
+        li.appendChild(dateSpan);
+      }
+
+      taskList.appendChild(li);
+
+      // Clear inputs
+      taskInput.value = "";
+      taskDateTime.value = "";
+    }
+
+    // Edit task
+    function editTask(span) {
+      const newTask = prompt("Edit your task:", span.textContent);
+      if (newTask !== null && newTask.trim() !== "") {
+        span.textContent = newTask.trim();
+      }
+    }
+  </script>
+</body>
+</html>
